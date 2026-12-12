@@ -1,0 +1,48 @@
+CHEATSHEET DEMO RAG
+Simpan file ini di folder utama proyek RAG-Research.
+Buka Terminal PowerShell di VS Code.
+
+1) MASUK KE FOLDER PROYEK
+cd "C:\Users\Hp\Documents\UPB\vscode\RAG-Research"
+
+2) AKTIFKAN VIRTUAL ENVIRONMENT
+.\.venv\Scripts\Activate.ps1
+
+3) CEK PYTHON
+python --version
+
+4) CEK API KEY (hanya mengecek tersedia/tidak; tidak menampilkan nilainya)
+python -c "from dotenv import load_dotenv; import os; load_dotenv('.env', override=True); print('API Key tersedia:', bool(os.getenv('OPENAI_API_KEY')))"
+
+5) CEK HASIL PREPROCESSING
+Get-ChildItem .\data\processed
+
+6) CEK HASIL CHUNKING
+Get-ChildItem .\data\chunks
+
+7) CEK VECTOR DATABASE
+Get-ChildItem .\vectorstore
+
+8) DEMO 1 PERTANYAAN (Fixed-size, Top-K 3)
+python -c "from src.generation.rag_pipeline import run_rag; run_rag('Apa manfaat penerapan VLAN dalam meningkatkan keamanan dan kinerja jaringan komputer?', 'fixed_size', 3)"
+
+9) BANDINGKAN 3 STRATEGI CHUNKING (pertanyaan dan Top-K sama)
+python -c "from src.generation.rag_pipeline import run_rag; q='Apa manfaat penerapan VLAN dalam meningkatkan keamanan dan kinerja jaringan komputer?'; run_rag(q,'fixed_size',3); run_rag(q,'recursive_character',3); run_rag(q,'semantic',3)"
+
+10) BANDINGKAN TOP-K 3, 5, DAN 10 (strategi Fixed-size)
+python -c "from src.generation.rag_pipeline import run_rag; q='Apa manfaat penerapan VLAN dalam meningkatkan keamanan dan kinerja jaringan komputer?'; [run_rag(q,'fixed_size',k) for k in (3,5,10)]"
+
+11) LIHAT LOG HASIL DEMO TERBARU
+Get-ChildItem .\results\pilot_rag | Sort-Object LastWriteTime -Descending | Select-Object -First 10
+
+12) BUKA FOLDER LOG DI FILE EXPLORER
+explorer .\results\pilot_rag
+
+CATATAN PENTING
+- Aktifkan .venv dan pastikan API Key tersedia sebelum menjalankan demo.
+- Perintah nomor 8, 9, dan 10 memanggil API model generatif dan dapat menggunakan saldo API.
+- Untuk demo singkat, cukup jalankan nomor 8. Nomor 9 dan 10 adalah demonstrasi tambahan.
+- Jangan menjalankan ulang preprocessing, chunking, atau build_vectorstore.py jika hasil pilot masih tersedia dan tidak ada perubahan dokumen.
+- Jangan menjalankan build_vectorstore.py hanya untuk demo. Script pembangunan vector store dapat menghapus dan membangun ulang folder vectorstore target.
+- Hasil yang tersedia saat ini adalah PILOT 3 dokumen (DOC01, DOC02, DOC03), bukan eksperimen utama 25 dokumen.
+- Nama fungsi run_rag dan lokasi script mengikuti struktur proyek yang sudah kita gunakan: src.generation.rag_pipeline.

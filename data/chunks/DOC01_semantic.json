@@ -1,0 +1,223 @@
+{
+  "document_id": "DOC01",
+  "source_file": "DOC01.pdf",
+  "strategy": "semantic",
+  "parameters": {
+    "embedding_model": "text-embedding-3-small",
+    "breakpoint_method": "percentile",
+    "breakpoint_percentile": 90,
+    "breakpoint_threshold": 0.805057669858952,
+    "minimum_chunk_size": 200,
+    "maximum_chunk_size": 1000,
+    "encoding": "cl100k_base",
+    "overlap": "not fixed"
+  },
+  "total_sentences": 172,
+  "total_chunks": 12,
+  "chunks_below_minimum": [],
+  "statistics": {
+    "average_tokens": 569.67,
+    "standard_deviation": 271.78,
+    "minimum_tokens": 203,
+    "maximum_tokens": 995
+  },
+  "chunks": [
+    {
+      "chunk_id": "DOC01_SEMANTIC_0001",
+      "chunk_index": 1,
+      "document_id": "DOC01",
+      "source_file": "DOC01.pdf",
+      "strategy": "semantic",
+      "text": "Jurnal Sains Informatika Terapan (JSIT)\nE-ISSN: 2828-1659, Volume: 4, Issue: 2, Month: Juny, Year: 2025\n\nPage: 264-270, Available online at: https://rcf-indonesia.org/home/\n\n\nANALISIS KEAMANAN DAN KINERJA JARINGAN PADA\nIMPLEMENTASI VLAN SEBAGAI UPAYA SEGMENTASI TRAFIK\nMENGGUNAKAN CISCO PACKET TRACER\nSunarsan Sitohang1), Hotma Pangaribuan2)\n1Teknik Informatika Universitas Putera Batam\n2 Teknik Informatika Universitas Putera Batam\nCorresponding Author: 1 sunarsan@puterabatam.ac.id\n\nArticle Info\n\nABSTRAK\nArticle history:\nReceived: Mei 10, 2025\nRevised: Juny 10, 2025\nAccepted: Juny 20, 2025\nPublished: Juny 30, 2025\n\nDalam era digital saat ini, kebutuhan akan jaringan komputer yang andal, efisien, dan\naman semakin meningkat, terutama pada organisasi yang memiliki banyak\ndepartemen dan perangkat yang saling terhubung. Untuk menjawab tantangan\ntersebut, konsep Virtual Local Area Network (VLAN) merupakan salah satu solusi\nyang digunakan secara luas dalam arsitektur jaringan modern. Switch sebagai\nperangkat Dimana akan diterapkannya vlan dengan mode access dan trunk. Cisco\nPacket Tracer merupakan perangkat lunak yang dapat digunakan dalam\nmensimulasikan penerapan vlan untuk melakukan segmentasi trafik. Simulasi\nsebagai metode yang dipilih dikarenakan sangat memudahkan untuk memahami\njaringan baik untuk pembelajaran maupun untuk melihat detail dari setiap\nkonfigurasi. Simulasi ini dilakukan pada tiga switch dan tiga vlan id yaitu Vlan 10,\n20, 30 memisahkan ruang guru, lab akutansi dan lab rekayasa perangkat lunak.\nBerdasarkan hasil pengujian simulasi konfigurasi vlan berjalan dengan baik dilihat\ndari antarvlan yang berbeda terblok komunikasinya sedangkan untuk yang sama\nvlannya aksesnya sukses. Dengan segmentasi yang telah diterapkan menciptakan\nkeamanan jaringan yang lebih baik sebelumnya yaitu tanpa adanya penerapan vlan",
+      "token_count": 567,
+      "page_numbers": [
+        1
+      ],
+      "page_start": 1,
+      "page_end": 1,
+      "source_char_start": 0,
+      "source_char_end": 1844
+    },
+    {
+      "chunk_id": "DOC01_SEMANTIC_0002",
+      "chunk_index": 2,
+      "document_id": "DOC01",
+      "source_file": "DOC01.pdf",
+      "strategy": "semantic",
+      "text": "Keywords:\nVLAN\nSwitch\nCisco Packet Tracer\nTrafik\nJaringan Komputer\nThis is an open-access article distributed under the terms of the Creative Commons Attribution-\nNonCommercial 4.0 International (CC BY SA 4.0)\n1. PENDAHULUAN\nDalam era digital saat ini, kebutuhan akan jaringan\nkomputer yang andal, efisien, dan aman semakin\nmeningkat, terutama pada organisasi yang memiliki\nbanyak departemen dan perangkat yang saling\nterhubung. Salah satu tantangan utama dalam\npengelolaan\njaringan\nadalah\nbagaimana\nmenyegmentasi lalu lintas data untuk meningkatkan\nkeamanan dan kinerja tanpa harus menambah\nperangkat keras secara berlebihan. Instansi atau\norganisasi maupun sekolah hendaknya berusaha untuk\nmeminimalisir pengeluaran sehingga dengan biaya\nrendah maka operasional instansi atau organisasi\nmaupun sekolah akan berjalan optimal. Dijaman\ndigitalisasi saat ini semua hendaknya disediakan\nsecara baik, mudah dan aman serta memberikan\nsetidaknya tiga elemen dasar dari keamanan jaringan\nyaitu confidentially, integrity dan availability [1].\nSalah satu tantangan utama yang dihadapi dalam\nmanajemen jaringan adalah segmentasi lalu lintas data\nantar departemen. Tanpa adanya segmentasi yang\ntepat, seluruh perangkat dalam jaringan dapat saling\nberkomunikasi secara bebas. Hal ini berisiko\nmenimbulkan kemacetan lalu lintas jaringan (network\ncongestion), celah keamanan (security loophole), dan\nkesulitan\ndalam\nmanajemen\ntrafik\nserta\ntroubleshooting. Solusi tradisional seperti penggunaan\nswitch atau router terpisah untuk setiap divisi tentu\ntidak efisien, karena akan menambah beban biaya dan\nkompleksitas perangkat keras.\nUntuk menjawab tantangan tersebut, konsep\nVirtual Local Area Network (VLAN) merupakan\nsalah satu solusi yang digunakan secara luas dalam\narsitektur jaringan modern [2]. Dengan VLAN,\nadministrator jaringan dapat membagi satu jaringan\nfisik menjadi beberapa segmen logis yang terpisah.\nHal ini tidak hanya mempermudah manajemen\njaringan, tetapi juga meningkatkan keamanan dengan\nmembatasi lalu lintas antar departemen atau kelompok\nkerja [3], [4]. Melalui VLAN, perangkat yang secara\nfisik terhubung ke switch yang sama dapat\nditempatkan dalam segmen jaringan yang berbeda\nsecara logis, tergantung pada fungsinya atau lokasi\nkerjanya. Dengan demikian, VLAN tidak hanya\nmembantu dalam pengelolaan jaringan yang lebih\nsistematis, tetapi juga meningkatkan keamanan\ndengan membatasi lalu lintas antar pengguna yang",
+      "token_count": 713,
+      "page_numbers": [
+        1
+      ],
+      "page_start": 1,
+      "page_end": 1,
+      "source_char_start": 1846,
+      "source_char_end": 4270
+    },
+    {
+      "chunk_id": "DOC01_SEMANTIC_0003",
+      "chunk_index": 3,
+      "document_id": "DOC01",
+      "source_file": "DOC01.pdf",
+      "strategy": "semantic",
+      "text": "tidak relevan, serta mengurangi broadcast domain\nyang dapat mengganggu performa jaringan.\nNamun, meskipun VLAN menawarkan banyak\nkeuntungan, implementasinya juga menimbulkan\npertanyaan mengenai seberapa efektif VLAN dalam\nmeningkatkan keamanan dan kinerja jaringan secara\nnyata [5],[6]. Misalnya, masih terdapat potensi\nserangan seperti VLAN hopping jika konfigurasi\ndilakukan secara tidak tepat [7], [1]. Dimana seorang\npenyerang mencoba untuk mengakses VLAN lain\nyang seharusnya tidak dapat diakses, dengan\nmemanfaatkan kelemahan dalam konfigurasi trunking\ndan pengaturan native VLAN [8], [9], [10]. Selain itu,\nsegmentasi jaringan yang berlebihan atau tidak\nterstruktur juga berpotensi menimbulkan bottleneck\ndalam komunikasi antar VLAN, terutama jika tidak\ndiimbangi dengan inter-VLAN routing yang baik.\nSelain itu, perlu dilakukan analisis terhadap dampak\nsegmentasi VLAN terhadap kecepatan dan efisiensi\nkomunikasi jaringan [11], [12], [13]\nOleh karena itu, perlu dilakukan kajian mendalam\nuntuk menjawab pertanyaan-pertanyaan berikut:\nSejauh mana efektivitas VLAN dalam meningkatkan\nkeamanan dan performa jaringan?, Bagaimana\ndampak segmentasi logis VLAN terhadap efisiensi\nlalu lintas data dan pengendalian akses?, Apa\nkonfigurasi optimal VLAN agar dapat mencegah celah\nkeamanan tanpa mengorbankan kinerja jaringan?\nPenelitian ini dilakukan untuk menganalisis\nimplementasi\nVLAN\npada\njaringan\nkomputer\nmultidepartemen\ndengan\npendekatan\nsimulasi\nmenggunakan Cisco Packet Tracer. Cisco Packet\nTracer dipilih karena merupakan salah satu perangkat\nlunak simulasi jaringan yang luas digunakan di dunia\npendidikan\ndan\npelatihan\nprofesional.\nMelalui\nsimulasi ini, peneliti akan merancang topologi\njaringan dengan dan tanpa VLAN, kemudian\nmengamati perbedaan kinerja jaringan (respons\nwaktu, broadcast, efisiensi trafik) serta tingkat isolasi\nantar segmen jaringan. Selain itu, penelitian juga akan\nmengevaluasi\nbagaimana\nkonfigurasi\ntambahan\nseperti inter-VLAN routing dan access control list\n(ACL) dapat meningkatkan efisiensi sekaligus\nkeamanan jaringan [3].\nDengan demikian, penelitian ini diharapkan dapat\nmemberikan kontribusi dalam bentuk pemahaman\nteoretis dan praktis mengenai manfaat, tantangan, dan\npenerapan VLAN dalam lingkungan jaringan nyata,\nkhususnya\ndalam\nkonteks\norganisasi\nyang\nmembutuhkan segmentasi jaringan yang efektif dan\naman. Menggunakan Cisco Packet Tracer sebagai\nmedia simulasi, penelitian ini bertujuan untuk\nmemberikan pemahaman praktis dan teoritis mengenai\nkonfigurasi VLAN yang baik dan benar, serta\nmengevaluasi performa jaringan sebelum dan sesudah\nVLAN diterapkan.",
+      "token_count": 802,
+      "page_numbers": [
+        2
+      ],
+      "page_start": 2,
+      "page_end": 2,
+      "source_char_start": 4272,
+      "source_char_end": 6873
+    },
+    {
+      "chunk_id": "DOC01_SEMANTIC_0004",
+      "chunk_index": 4,
+      "document_id": "DOC01",
+      "source_file": "DOC01.pdf",
+      "strategy": "semantic",
+      "text": "2. METODE PENELITIAN\nPenelitian analisis keamanan dan kinerja jaringan\npada implementasi VLAN menggunakan metode\nKuantitatif eksperimental menggunakan simulasi\ncisco paket tracer. Berikut gambar 1 merupakan\ntahapan-tahapannya.\n\nGambar 1. Tahapan Penelitian\nBerikut adalah penjelasan dari gambar 1 diatas:\n\nDesain Topologi Awal (Tanpa VLAN)\nPeneliti mensimulasikan topologi jaringan awal yang\ntidak menerapkan VLAN. Didalam topologi ini secara\nteori dinyatakan dengan Semua perangkat dalam satu\nbroadcast domain [14] [15].\nDesain Topologi VLAN (Setelah Segmentasi)\nMensimulasikan\ntopologi\njaringan\nbaru\ndan\nmenerapkan VLAN untuk menggantikan topologi\nawal. Topologi jaringan baru ini menerapkan\npembuatan segmentasi atau membuat VLAN terpisah\nuntuk tiap departemen/bagian.\nKonfigurasi VLAN\nUntuk penerapan VLAN maka menggunakan switch\ndan VLAN ID, membuat dan memberi nama VLAN,\nmembuat antarmuka manajemen/ Switch Virtual\nInterface (SVI), Tentukan port mana yang tergabung\nke VLAN tertentu serta Untuk koneksi antar switch.\nPengujian Keamanan\nMensimulasikan percobaan komunikasi antar VLAN\ntanpa router atau ACL sebagai ilustrasi kontrol akses.\n\nPengujian Kinerja\nPengukuran Bandwidth dan latency menggunakan\ntools dalam Packet Tracer yaitu simulation mode,\ntraffic generator, ping response time.\nAnalisis dan Perbandingan\nMembandingkan performa dan keamanan antara\njaringan tanpa VLAN dan dengan VLAN.",
+      "token_count": 408,
+      "page_numbers": [
+        2,
+        3
+      ],
+      "page_start": 2,
+      "page_end": 3,
+      "source_char_start": 6875,
+      "source_char_end": 8277
+    },
+    {
+      "chunk_id": "DOC01_SEMANTIC_0005",
+      "chunk_index": 5,
+      "document_id": "DOC01",
+      "source_file": "DOC01.pdf",
+      "strategy": "semantic",
+      "text": "3. HASIL DAN PEMBAHASAN\n3.1 Desain Topologi Awal\nBerikut gambar 2 adalah gambaran rancagan\njaringan yang sedang digunakan, dimana tidak\nditerapkannya Vlan. Terdapat tiga switch yaitu switch\ndiruang guru, ruangan laboratorium SMK jurusan\nAkutansi dan Laboratorium SMK jurusan rekayasa\nperangkat lunak.\n\nGambar 2. Topologi Jaringan lama\n3.2 Desain Topologi Jaringan VLAN\nPenelitian ini menggunakan dua topologi untuk\ndibandingkan, yaitu:\na.\nTopologi Tanpa VLAN (Baseline): Semua\nperangkat berada dalam satu jaringan tanpa\nsegmentasi. Komunikasi antar semua host\ndiperbolehkan, dan topologi ini adalah jaringan\nyang sedang berjalan.\nb.",
+      "token_count": 203,
+      "page_numbers": [
+        3
+      ],
+      "page_start": 3,
+      "page_end": 3,
+      "source_char_start": 8279,
+      "source_char_end": 8911
+    },
+    {
+      "chunk_id": "DOC01_SEMANTIC_0006",
+      "chunk_index": 6,
+      "document_id": "DOC01",
+      "source_file": "DOC01.pdf",
+      "strategy": "semantic",
+      "text": "Topologi Dengan VLAN: Jaringan dibagi\nmenjadi 6 VLAN yaitu VLAN 10, 20, 30, 40, 99\ndan 100 dan topologi ini yang coba diajukan\nuntuk diterapkan dan pada penelitian ini\nmenyuguhkan berupa simulasi sebagai sesuatu\nyang akan diusulkan.\nUntuk mengimplementasikan VLAN dibutuhkan\ndaftar VLAN yang akan dikonfigurasi serta Alamat ip\ndimasing-masing perangkat akhir yang tertera pada\ntabel 1 dan tabel 2 dibawah ini.\nTabel 1. VLAN\nNo VLAN\nNama VLAN\n10\nGuru\n20\nLab-Akunt\n30\nLab-RPL\nTabel 2. Pengalamatan\nPerangk\nat\nInterfa\nce\nAlamat\nSubnet\nMask\nSwitchp\nort\nVLA\nN\nRG1\nNIC\n192.168.10.\n10\n255.255.25\n5.0\nSW-Guru VLAN\n10\nRG2\nNIC\n192.168.20.\n20\n255.255.25\n5.0\nSW-Guru VLAN\n20\nRG3\nNIC\n192.168.30.\n30\n255.255.25\n5.0\nSW-Guru VLAN\n30\nAK1\nNIC\n192.168.10.\n11\n255.255.25\n5.0\nSW-Aki\nVLAN\n10\nAK2\nNIC\n192.168.20.\n21\n255.255.25\n5.0\nSW-Ak\nVLAN\n20\nAK3\nNIC\n192.168.30.\n31\n255.255.25\n5.0\nSW-AK\nVLAN\n30\nRPL1\nNIC\n192.168.10.\n12\n255.255.25\n5.0\nSW-RPL\nVLAN\n10\nRPL2\nNIC\n192.168.20.\n22\n255.255.25\n5.0\nSW-RPL\nVLAN\n20\nRPL3\nNIC\n192.168.30.\n32\n255.255.25\n5.0\nSW-RPL\nVLAN\n30\nPC4\nNIC\n192.168.20.\n23\n255.255.25\n5.0\nSW-\nAkutansi\nVLAN\n20\nSW Guru SVI\n192.168.99.\n252\n255.255.25\n5.0\nN/A\nVLAN\n99\nSW\nAkunt\nSVI\n192.168.99.\n252\n255.255.25\n5.0\nN/A\nVLAN\n99\nSW RPL SVI\n192.168.99.\n252\n255.255.25\n5.0\nN/A\nVLAN\n99\n3.3 Konfigurasi VLAN\n1. Mendaftarkan VLAN\nTahap ini peneliti akan mengkonfigurasikan\nVLAN di tiga switch yaitu switch Guru, Lab-Ak dan\nLab-RPL. Tiap-tiap switch akan didaftarkan tiga ID\nVLAN yaitu VLAN 10, 20 dan 30 dan hasil\nkonfigurasinya tertera pada gambar 3, 4, 5 dibawah\nini.\n\nGambar 3. Konfigurasi SW-Guru\n\nGambar 4. Konfigurasi SW-RPL\n\nGambar 5. Konfigurasi SW-AK\nSetelah mendaftarkan VLAN ke Switch maka kita\ndapat verifikasi apakah VLAN sudah terdaftar dengan\nbenar menggunakan perintah “Switch#Show VLAN”.\nDan hasil konfigurasinya tertera pada gambar 6, 7 dan\n8 dibawah ini.\n\nGambar 6. Hasil Konfigurasi Sw-Guru\n\nGambar 7. Hasil Konfigurasi Sw-AK\n\nGambar 8. Hasil Konfigurasi Sw-RPL\n2. Konfigurasi Interface Switch Mode Acces\nSetiap interface switch akan dikonfigurasikan\nmode aksesnya, interface yang dimaksudkan adalah\ninterfase yang terhubung kehost sesuai rencana yang\ntelah dibuat. Interface fastethernet 0/1, 0/2 serta 0/3\ndiatur kemode access serta diarah ke VLAN yang\ndirancanakan seperti gambar 8, 9 dibawah ini\n\nGambar 8. Konfigurasi interface ke Mode Acces dan\nVLAN SW-RPL",
+      "token_count": 995,
+      "page_numbers": [
+        3,
+        4
+      ],
+      "page_start": 3,
+      "page_end": 4,
+      "source_char_start": 8912,
+      "source_char_end": 11266
+    },
+    {
+      "chunk_id": "DOC01_SEMANTIC_0007",
+      "chunk_index": 7,
+      "document_id": "DOC01",
+      "source_file": "DOC01.pdf",
+      "strategy": "semantic",
+      "text": "Gambar 9. Konfigurasi interface ke Mode Acces dan\nVLAN SW-Ak\nUntuk menhubungkan perangkat VLAN yang\nsama antar switch maka dimasing-masing interface\nswich harus dikonfigurasi dengan mode trunk, pada\nswitch\nSW-guru\ninterface\ngigabitethernet\n0/1\nterhubung dengan interface gigabitethernet 0/1 SW-\nAk serta interface gigabitethernet 0/2 terhubung\ndengan gigabitethernet 0/1 SW-RPL. Kelima interface\ndi tiga switch ini dikonfigurasi kedalam mode trunk\nseperti terlihat pada gambar dibawah ini.\n\nGambar 10 (a) Konfigurasi Mode Trunk SW-Guru\n\nGambar 10 (b) Konfigurasi Mode Trunk SW-Ak\n\nGambar 10 (C) Konfigurasi Mode Trunk SW-RPL\n\nSetelah\nmelakukan\nkonfigurasi,\nselanjutnya\nmelakukan verifikasi, dan hasilnya sseperti gambar 11\ndibawah ini.\n\nGambar 11 (a) Verifikasi Mode Trunk SW-Guru\n\nGambar 11 (b) Verifikasi Mode Trunk SW-Ak\n\nGambar 11 (c) Verifikasi Mode Trunk SW-RPL\n\n3.4 Pengujian Keamanan: Isolasi Antar VLAN\n1. Pengujian Tanpa VLAN\nPada jaringan tanpa VLAN, semua PC dapat\nmelakukan komunikasi dengan bebas menggunakan\nperintah ping terlihat seperti gambar 12. Tidak ada\npemisahan lalu lintas antar departemen. Hasil\npengujian sebelum inisiasi VLAN bahwa antar\nperangkat dalam satu switch tidak dapat terhubung\ndikarenakan pengaturan ipnya berbeda jaringan.\n\nGambar 12 Status Koneksi Tanpa Inisiasi Vlan\n2. Pengujian Dengan VLAN\nTabel 3 berikut adalah hasil pengujian akses Vlan\ndengan mode realtime, berdasarkan hasil pengujian\nantar Vlan yang sama diswitch berbeda berstatus\nsuccess, sedangkan antara berbeda Vlan diswitch\nyang sama maupun diswitch berbeda berstatus request\ntime out (RTO) atau di “block”.\nTabel 3. Ringkasan Hasil Pengujian\nSW-Guru/\nSW-AK\nRG1\nVlan 10\nRG2\nVlan 20\nRG3\nVlan 30\nAk-1 Vlan 10\nSuccess\nRTO\nRTO\nAk-2 Vlan 20\nRTO\nSuccess\nRTO\nAk-3 Vlan 30\nRTO\nRTO\nSuccess\nSW-Guru/\nSW-RPL\nRG1\nVlan 10\nRG2\nVlan 20\nRG3\nVlan 30\nRPL-1 Vlan 10\nSuccess\nRTO\nRTO\nRPL-2 Vlan 20\nRTO\nSuccess\nRTO\nRPL-3 Vlan 30\nRTO\nRTO\nSuccess\nSW-RPL/\nSW-AK\nRPL-1\nVlan 10\nRPL-2\nVlan 20\nRPL-3\nVlan 30\nAk-1 Vlan 10\nSuccess\nRTO\nRTO\nAk-2 Vlan 20\nRTO\nSuccess\nRTO\nAk-3 Vlan 30\nRTO\nRTO\nSuccess\n\nSelain pengujian mode realtime, dilakukan juga\npengujian ping respon time yang tertera pada gambar\n12, 13, 14 dibawah ini.\n\nGambar 13 Hasil Test Koneksi dari PC-RG1 ke PC-\nAK1 dan PC-RPL1\n\nGambar 14 Hasil Test Koneksi Dari PC-RG2 ke PC-\nAK2 dan PC-RPL2\n\nGambar 15 Hasil Test Koneksi dari PC-RG3 ke PC-\nAK3 dan PC-RPL3\n3.4 Pembahasan",
+      "token_count": 902,
+      "page_numbers": [
+        4,
+        5,
+        6
+      ],
+      "page_start": 4,
+      "page_end": 6,
+      "source_char_start": 11268,
+      "source_char_end": 13672
+    },
+    {
+      "chunk_id": "DOC01_SEMANTIC_0008",
+      "chunk_index": 8,
+      "document_id": "DOC01",
+      "source_file": "DOC01.pdf",
+      "strategy": "semantic",
+      "text": "Dalam lingkungan jaringan tanpa penggunaan\nVirtual LAN (VLAN), seluruh perangkat yang\nterhubung berada dalam satu domain broadcast,\nsehingga setiap broadcast yang dikirimkan oleh satu\nperangkat akan diterima oleh semua perangkat lain\ndalam jaringan. Kondisi ini menyebabkan tingginya\nlalu lintas broadcast, yang pada skala besar dapat\nmenurunkan performa jaringan secara signifikan.\nSelain itu, tidak adanya segmentasi logis membuat\nperangkat dari berbagai departemen, seperti SW-Guru,\nSW-Ak dan SW-RPL, dapat saling berkomunikasi\ntanpa batasan, sehingga menimbulkan potensi risiko\nkeamanan akibat tidak adanya isolasi lalu lintas antar\nkelompok pengguna.\nPenerapan\nkebijakan\nakses\nyang\nspesifik\nberdasarkan fungsi atau departemen pun menjadi sulit\ndilakukan. Untuk menciptakan pemisahan jaringan\ndalam skenario tanpa VLAN, diperlukan infrastruktur\nfisik terpisah seperti penggunaan switch atau router\ntambahan,\nyang\ntentunya\ntidak\nefisien\ndan\nmembutuhkan biaya lebih besar. Oleh karena itu,\njaringan tanpa VLAN tidak mendukung fleksibilitas\nmanajemen jaringan dan sangat tidak scalable untuk\norganisasi dengan jumlah perangkat yang besar,\nkarena berpotensi menyebabkan kemacetan lalu lintas\n(congestion) dan kesulitan dalam pengelolaan jaringan\nsecara keseluruhan.\nPenerapan\nVirtual\nLAN\n(VLAN)\nterbukti\nmemberikan dampak signifikan terhadap efisiensi,\nkeamanan, dan skalabilitas jaringan, terutama dalam\nlingkungan organisasi dengan jumlah perangkat dan\npengguna yang besar. Dengan VLAN, jaringan fisik\nyang sama dapat dipisahkan secara logis menjadi\nbeberapa segmen yang berbeda berdasarkan fungsi,\ndepartemen, atau kebutuhan tertentu, seperti VLAN\nuntuk guru, Lab Akutansi dan Lab RPL. Pemisahan ini\nmenciptakan domain broadcast yang lebih kecil,\nsehingga broadcast dari suatu VLAN tidak akan\nmenyebar ke VLAN lain, yang secara langsung\nmengurangi lalu lintas broadcast dan meningkatkan\nkinerja jaringan secara keseluruhan.\nDari sisi keamanan, VLAN memungkinkan isolasi\nlalu lintas antar grup pengguna, sehingga akses antar\ndepartemen dapat dikendalikan dan dibatasi sesuai\ndengan kebijakan organisasi. Selain itu, VLAN\nmemberikan fleksibilitas tinggi dalam manajemen\njaringan.\nAdministrator\ndapat\nmenambahkan,\nmemindahkan, atau menghapus perangkat dari suatu\nVLAN tanpa harus mengubah koneksi fisik, cukup\ndengan mengkonfigurasi ulang port pada switch. Hal\nini menghemat waktu, tenaga, dan biaya, serta\nmemungkinkan pengelolaan jaringan yang lebih\ndinamis dan adaptif terhadap perubahan struktur\norganisasi. Penerapan VLAN juga membuat jaringan\nmenjadi lebih scalable, karena penambahan perangkat\natau pengembangan jaringan tidak mengakibatkan\npeningkatan broadcast secara menyeluruh. Dengan\npembagian VLAN yang tepat, jaringan dapat tumbuh\ndengan lebih terstruktur dan terkendali.",
+      "token_count": 834,
+      "page_numbers": [
+        6
+      ],
+      "page_start": 6,
+      "page_end": 6,
+      "source_char_start": 13674,
+      "source_char_end": 16459
+    },
+    {
+      "chunk_id": "DOC01_SEMANTIC_0009",
+      "chunk_index": 9,
+      "document_id": "DOC01",
+      "source_file": "DOC01.pdf",
+      "strategy": "semantic",
+      "text": "4. KESIMPULAN\nBerdasarkan hasil simulasi yang dilakukan diatas\npada saat vlan belum didaftarkan, maka Seluruh\nperangkat berada dalam satu broadcast domain tidak\nada pemisahan logis antar grup pengguna dan\nmanajemen jaringan menjadi kurang fleksibel serta\ntidak\noptimal\nuntuk\nskala\nbesar.\nDengan\nditerapkannya VLAN maka mengurangi broadcast\ndomain, keamanan yang lebih baik, fleksibilitas dan\nkemudahan manajemen, segmentasi jaringan secara\nlogis, skalabilitas lebih baik dan efisiensi penggunaan\nperangkat jaringan.\n\nREFERENSI\n[1]\nA. Fattah and D. Patriana, “Perancangan dan\nImplementasi Virtual Area Network pada\nJaringan Universitas Balikpapan,” JTE UNIBA,\nvol. 7, no. 1, 2022.\n[2] I.",
+      "token_count": 222,
+      "page_numbers": [
+        6
+      ],
+      "page_start": 6,
+      "page_end": 6,
+      "source_char_start": 16461,
+      "source_char_end": 17147
+    },
+    {
+      "chunk_id": "DOC01_SEMANTIC_0010",
+      "chunk_index": 10,
+      "document_id": "DOC01",
+      "source_file": "DOC01.pdf",
+      "strategy": "semantic",
+      "text": "Wayan Bhaskara Budi Yoga and M. Agung\nRaharja, “Implementasi VLAN (Virtual Local\nArea Network) pada Rumah Sakit Mata\nRamata,” Elektronik Ilmu Komputer Udayana,\nJurnal, vol. 7, no. 3, pp. 2654–5101, 2019.\n[3] A. Al-furqan Abra and A. Syarif Aziz,\n“Implementasi Access Control List (Acl) Dalam\nPerancangan Virtual Local Area Network Pada\nSmkn 1 Al-Mubarkeya,” 2025.\n[4] M. Rahman and M. Dasuki, “Implementasi\naccess control list (ACL) sebagai metode\nproteksi dan traffic control pada infrastruktur\njaringan local area network (LAN),” Jurnal\nComputer Science and Information Technology\n(CoSciTech), vol. 6, no. 1, pp. 68–76, 2025, doi:\n10.37859/coscitech.v6i1.9102.\n\n[5] A. Noviriandini, D. Bachtiar, and L. Indriyani,\n“Perancangan Jaringan Virtual Local Area\nNetwork Menggunakan Cisco Packet Tracer\nPada SMK Islam Assa’adatul Abadiyah,”\nJUKI : Jurnal Komputer dan Informatika, vol.\n5, no. 2, pp. 225–260, 2023.\n[6] S. Rosyidi et al., “Analisis Dan Perancangan\nJaringan Wireless Local Area Network Di\nSMP,” 2022.\n[7] D. R. Komilov and I. B. Tajibayev, “Improving\nThe Use Of Virtual Lan (Vlan) Technology,”\nWeb of Discoveries: Journal of Analysis and\nInventions, vol. 1, no. 7, pp.",
+      "token_count": 425,
+      "page_numbers": [
+        6,
+        7
+      ],
+      "page_start": 6,
+      "page_end": 7,
+      "source_char_start": 17148,
+      "source_char_end": 18325
+    },
+    {
+      "chunk_id": "DOC01_SEMANTIC_0011",
+      "chunk_index": 11,
+      "document_id": "DOC01",
+      "source_file": "DOC01.pdf",
+      "strategy": "semantic",
+      "text": "6–11, 2023.\n[8] A. Sopian et al., “Perancangan Jaringan Virtual\nLAN Menggunakan Metode Protokol Peer-\nVLAN Spanning Tree Protokol Peer-Vlan\nSpanning Tree,” Jurnal Elektro & Informatika\nSwadharma (JEIS), vol. 02, no. 01, pp. 28–35,\n2022.\n[9] S. Sitohang and H. Pangaribuan, “Rancang\nBangun Intrusion Detection System (Ids)\nMenggunakan Snort (Studi Kasus Pt Pln\nBatam),”\nJurnal\nSistem\nInformasi\n&\nManajemen (JURSIMA), vol. 11, no. 01, pp.\n143–152, 2023.\n[10] Silalahi;\nPutri\nRosayanti\nand\nSitohang;\nSunarsan, “Analisis Keamanan Jaringan Pada\nFasilitas Wifi Terhadap,” Jurnal Comasie, vol.\n9, no. 8, pp. 1031–1039, 2023.\n[11] O. Efrén et al., “Análisis de seguridad y\ncontramedidas frente al VLAN Hopping Attack:\nevaluación y simulación en entornos de red,”\nPro Sciences: Revista de Producción, Ciencias\ne Investigación, vol. 8, no. 55, pp. 82–92, 2024,\ndoi: 10.29018/issn.2588.\n[12] T. Rahman, R. Zaini, G. Chrisnawati, K. Kunci,\nand : Vlan, “Perancangan Jaringan Virtual Local\nArea Network (Vlan) & Dhcp Pada Pt.Navicom\nIndonesia Bekasi,” Jurnal Teknik Informatika\n(JIKA) Universitas Muhammadiyah Tangerang,\npp.",
+      "token_count": 429,
+      "page_numbers": [
+        7
+      ],
+      "page_start": 7,
+      "page_end": 7,
+      "source_char_start": 18326,
+      "source_char_end": 19436
+    },
+    {
+      "chunk_id": "DOC01_SEMANTIC_0012",
+      "chunk_index": 12,
+      "document_id": "DOC01",
+      "source_file": "DOC01.pdf",
+      "strategy": "semantic",
+      "text": "36–41, 2020.\n[13] Dedy Ariyadi and Sayekti Harits Suryawan,\n“Analisis dan Perancangan Jaringan Local Area\nNetwork Pada Labolatorium Komputer SMA\nNegeri\n1\nLong\nIram,”\nSAFARI :Jurnal\nPengabdian Masyarakat Indonesia, vol. 4, no.\n1,\npp.\n45–57,\nDec.\n2023,\ndoi:\n10.56910/safari.v4i1.1100.\n[14] A. Prasetia Nanda, N. Aminudin, and M.\nIslamahdi, “Perancangan Arsitektur Jaringan\nLocal Area Network Pada Smp Muhammadiyah\n01 Pringsewu,” Aisyah Journal of Informatics\nand Electrical Engineering, vol. 2, no. 2, pp.\n120–125,\n2020,\n[Online].\nAvailable:\nhttp://jti.aisyahuniversity.ac.id/index.php/AJIE\nE\n[15] S. Sitohang, H. Pangaribuan, and G. Sirait,\n“Pelatihan Virtual Local Area Network (Vlan)\nDan Routing Di Sekolah Smk Tunas Muda\nBerkarya,”\nJUPADAI:\nJurnal\nPembinaan\nKepada Masyarakat, vol. 3, no. 2, pp. 56–63,\n2024,\n[Online].\nAvailable:\nhttps://jurnal-\nadaikepri.or.id/index.php/JUPADAI",
+      "token_count": 336,
+      "page_numbers": [
+        7
+      ],
+      "page_start": 7,
+      "page_end": 7,
+      "source_char_start": 19437,
+      "source_char_end": 20318
+    }
+  ]
+}

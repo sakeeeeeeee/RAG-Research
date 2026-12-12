@@ -1,0 +1,6 @@
+# Evaluation dependencies for the RAG thesis project.
+# Install inside the existing project virtual environment.
+ragas==0.4.4
+rouge-score==0.1.2
+nltk==3.10.4
+bert-score==0.3.13
