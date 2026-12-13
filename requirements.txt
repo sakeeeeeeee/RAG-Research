@@ -1,0 +1,8 @@
+python-dotenv==1.2.4
+PyMuPDF==2.2
+tiktoken==0.14.0
+langchain-core==1.9.4
+langchain-text-splitters==1.2.0
+langchain-openai==1.8.5
+langchain-chroma==1.2.0
+openai==3.62.2

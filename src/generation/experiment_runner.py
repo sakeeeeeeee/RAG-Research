@@ -35,7 +35,7 @@ DEFAULT_DATASET = (
 )
 
 DEFAULT_OUTPUT_DIR = (
-    PROJECT_ROOT / "results" / "experiments"
+    PROJECT_ROOT / "results" / "experiments_full25"
 )
 
 STRATEGIES = (
@@ -45,6 +45,7 @@ STRATEGIES = (
 )
 
 TOP_K_VALUES = (3, 5, 10)
+EXPERIMENT_CORPUS = "full25"
 
 
 # Mapping sembilan skenario sesuai Bab III.
@@ -154,6 +155,14 @@ def safe_filename(value: str) -> str:
     )
 
     return cleaned.strip("_") or "QUESTION"
+
+
+def get_cached_query_embedding(cache, embeddings, strategy: str, query: str):
+    """Reuse one query vector across Top-K values within a strategy."""
+    key = (strategy, query)
+    if key not in cache:
+        cache[key] = embeddings.embed_query(query)
+    return cache[key]
 
 
 def write_json(path: Path, data: dict[str, Any]):
@@ -330,7 +339,7 @@ def run_experiments(args):
 
     load_dotenv(
         PROJECT_ROOT / ".env",
-        override=True,
+        override=False,
     )
 
     dataset_path = Path(args.dataset)
@@ -454,6 +463,7 @@ def run_experiments(args):
     client, embeddings = initialize_clients()
 
     vectorstores = {}
+    query_embedding_cache = {}
 
     errors = []
 
@@ -474,6 +484,7 @@ def run_experiments(args):
             vectorstores[strategy] = load_vectorstore(
                 strategy,
                 embeddings,
+                corpus=EXPERIMENT_CORPUS,
             )
 
         # Jalankan eksperimen.
@@ -564,11 +575,19 @@ def run_experiments(args):
                     # document_id tidak digunakan sebagai filter.
                     # Seluruh korpus tetap dapat dicari.
 
+                    query_embedding = get_cached_query_embedding(
+                        query_embedding_cache,
+                        embeddings,
+                        strategy,
+                        row["query"],
+                    )
+
                     contexts = retrieve_context(
                         vectorstore=vectorstores[strategy],
                         query=row["query"],
                         k=k,
                         document_id=None,
+                        query_embedding=query_embedding,
                     )
 
                     if not contexts:
@@ -604,6 +623,8 @@ def run_experiments(args):
                         "timestamp": datetime.now().isoformat(),
 
                         "experiment_id": "FULL_FACTORIAL_3x3",
+
+                        "corpus_id": EXPERIMENT_CORPUS,
 
                         "scenario_id": scenario,
 

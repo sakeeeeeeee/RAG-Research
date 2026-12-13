@@ -12,6 +12,7 @@ from langchain_core.documents import Document
 from langchain_text_splitters import (
     RecursiveCharacterTextSplitter
 )
+from .source_mapping import build_source_text, get_source_pages
 
 
 # Parameter penelitian berdasarkan Bab III.
@@ -30,6 +31,57 @@ ENCODING = tiktoken.get_encoding(ENCODING_NAME)
 def count_tokens(text: str) -> int:
     """Menghitung jumlah token menggunakan cl100k_base."""
     return len(ENCODING.encode(text))
+
+
+def resolve_exact_start_index(
+    source_text: str,
+    chunk_text: str,
+    reported_start: Any,
+    previous_start: int,
+    previous_end: int,
+) -> int:
+    """Resolve a splitter offset only from an exact, ordered substring match."""
+    if (
+        isinstance(reported_start, int)
+        and not isinstance(reported_start, bool)
+        and reported_start > previous_start
+        and source_text[reported_start:reported_start + len(chunk_text)] == chunk_text
+    ):
+        return reported_start
+
+    candidates = []
+    position = source_text.find(chunk_text, max(0, previous_start + 1))
+    while position >= 0:
+        candidates.append(position)
+        position = source_text.find(chunk_text, position + 1)
+
+    if not candidates:
+        raise ValueError(
+            "Chunk tidak dapat dicocokkan secara exact dan berurutan "
+            "dengan teks sumber."
+        )
+
+    if len(candidates) == 1:
+        return candidates[0]
+
+    # Teks identik dapat muncul beberapa kali. Gunakan overlap token yang
+    # diharapkan hanya untuk membedakan kandidat exact; jika masih seri,
+    # hentikan alih-alih menebak lokasi sumber.
+    scored = []
+    for candidate in candidates:
+        if previous_end > candidate:
+            overlap_tokens = count_tokens(source_text[candidate:previous_end])
+        else:
+            overlap_tokens = 0
+        scored.append((abs(overlap_tokens - CHUNK_OVERLAP), candidate))
+
+    scored.sort()
+    if len(scored) > 1 and scored[0][0] == scored[1][0]:
+        raise ValueError(
+            "Chunk memiliki beberapa kecocokan exact dengan skor overlap "
+            "yang sama; posisi tidak dapat dipilih tanpa keputusan manual."
+        )
+    return scored[0][1]
 
 def split_fixed_size_unicode_safe(
     full_text: str,
@@ -224,65 +276,8 @@ def load_processed_document(
     with input_path.open("r", encoding="utf-8") as file:
         data = json.load(file)
 
-    if "pages" not in data:
-        raise ValueError("JSON tidak memiliki data halaman.")
-
-    text_parts = []
-    page_ranges = []
-    current_position = 0
-
-    for page in data["pages"]:
-        page_text = page.get("text_for_chunking", "").strip()
-
-        if not page_text:
-            continue
-
-        # Mempertahankan pemisah antarkolom halaman.
-        if text_parts:
-            separator = "\n\n"
-            text_parts.append(separator)
-            current_position += len(separator)
-
-        start_index = current_position
-
-        text_parts.append(page_text)
-        current_position += len(page_text)
-
-        end_index = current_position
-
-        page_ranges.append({
-            "page_number": page["page_number"],
-            "start_index": start_index,
-            "end_index": end_index,
-        })
-
-    full_text = "".join(text_parts)
-
-    if not full_text.strip():
-        raise ValueError("Tidak ada teks yang dapat di-chunk.")
-
+    full_text, page_ranges = build_source_text(data)
     return data, full_text, page_ranges
-
-
-def get_source_pages(
-    start_index: int,
-    end_index: int,
-    page_ranges: list[dict[str, Any]],
-) -> list[int]:
-    """Menentukan halaman sumber berdasarkan posisi karakter chunk."""
-
-    pages = []
-
-    for page in page_ranges:
-        overlaps = (
-            start_index < page["end_index"]
-            and end_index > page["start_index"]
-        )
-
-        if overlaps:
-            pages.append(page["page_number"])
-
-    return pages
 
 
 def create_splitter(strategy: str):
@@ -324,17 +319,6 @@ def run_chunking(
     document_id = source_data["document_id"]
     source_file = source_data["source_file"]
 
-    if strategy == "fixed_size":
-        split_documents = split_fixed_size_unicode_safe(
-            full_text,
-            source_document.metadata,
-        )
-    else:
-        splitter = create_splitter(strategy)
-        split_documents = splitter.split_documents(
-            [source_document]
-        )
-
     source_document = Document(
         page_content=full_text,
         metadata={
@@ -343,25 +327,53 @@ def run_chunking(
         },
     )
 
-    split_documents = splitter.split_documents([source_document])
+    if strategy == "fixed_size":
+        split_documents = split_fixed_size_unicode_safe(
+            full_text,
+            source_document.metadata,
+        )
+    elif strategy == "recursive_character":
+        splitter = create_splitter(strategy)
+        split_documents = splitter.split_documents(
+            [source_document]
+        )
+    else:
+        raise ValueError(f"Strategi tidak dikenal: {strategy}")
 
     chunks = []
+    previous_start = -1
+    previous_end = 0
 
     for index, document in enumerate(split_documents, start=1):
-        chunk_text = document.page_content.strip()
+        raw_chunk = document.page_content
+        chunk_text = raw_chunk.strip()
 
         if not chunk_text:
             continue
 
-        start_index = document.metadata.get("start_index")
-
-        if start_index is None:
-            raise ValueError(
-                "Posisi awal chunk tidak ditemukan. "
-                "Periksa konfigurasi add_start_index."
-            )
-
+        reported_start = document.metadata.get("start_index")
+        leading_whitespace = len(raw_chunk) - len(raw_chunk.lstrip())
+        start_index = resolve_exact_start_index(
+            source_text=full_text,
+            chunk_text=chunk_text,
+            reported_start=(
+                reported_start + leading_whitespace
+                if isinstance(reported_start, int)
+                and not isinstance(reported_start, bool)
+                else reported_start
+            ),
+            previous_start=previous_start,
+            previous_end=previous_end,
+        )
         end_index = start_index + len(chunk_text)
+
+        if full_text[start_index:end_index] != chunk_text:
+            raise ValueError(
+                f"Teks chunk {index} tidak cocok dengan substring "
+                "sumber pada rentang karakter yang dilaporkan. "
+                "Chunk tidak disimpan agar offset yang salah tidak "
+                "diterima sebagai valid."
+            )
 
         source_pages = get_source_pages(
             start_index,
@@ -397,6 +409,8 @@ def run_chunking(
             "source_char_start": start_index,
             "source_char_end": end_index,
         })
+        previous_start = start_index
+        previous_end = end_index
 
     output_dir.mkdir(parents=True, exist_ok=True)
 

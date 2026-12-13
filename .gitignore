@@ -12,12 +12,19 @@ __pycache__/
 data/documents/
 data/processed_full25/
 data/chunks_full25/
+data/chunks_full25_rebuilt/
+data/chunks_full25_rebuilt_exact/
+data/**/*.pdf
 
 # Database dan hasil sementara
 vectorstore/
 results/
 *.db
 *.sqlite3
+*.log
+*.tiktoken
+tiktoken_cache/
+.cache/tiktoken/
 
 # IDE
 .vscode/

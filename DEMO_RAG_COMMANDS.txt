@@ -22,6 +22,7 @@ Get-ChildItem .\data\chunks
 
 7) CEK VECTOR DATABASE
 Get-ChildItem .\vectorstore
+Get-ChildItem .\vectorstore\full25
 
 8) DEMO 1 PERTANYAAN (Fixed-size, Top-K 3)
 python -c "from src.generation.rag_pipeline import run_rag; run_rag('Apa manfaat penerapan VLAN dalam meningkatkan keamanan dan kinerja jaringan komputer?', 'fixed_size', 3)"
@@ -42,7 +43,10 @@ CATATAN PENTING
 - Aktifkan .venv dan pastikan API Key tersedia sebelum menjalankan demo.
 - Perintah nomor 8, 9, dan 10 memanggil API model generatif dan dapat menggunakan saldo API.
 - Untuk demo singkat, cukup jalankan nomor 8. Nomor 9 dan 10 adalah demonstrasi tambahan.
-- Jangan menjalankan ulang preprocessing, chunking, atau build_vectorstore.py jika hasil pilot masih tersedia dan tidak ada perubahan dokumen.
-- Jangan menjalankan build_vectorstore.py hanya untuk demo. Script pembangunan vector store dapat menghapus dan membangun ulang folder vectorstore target.
+- Jangan menjalankan ulang preprocessing atau chunking jika hasil pilot masih tersedia dan tidak ada perubahan dokumen.
+- `python -m src.embedding.build_vectorstore` menjalankan preflight lokal tanpa API.
+- `python -m src.embedding.build_vectorstore --execute` membangun tiga indeks full25 dan menggunakan API embedding. Jalankan hanya setelah input full25 benar dan penggunaan API disetujui.
+- Builder full25 membaca `data/chunks_full25_rebuilt_exact/`, menaruh indeks dan staging di `vectorstore/full25/`, menolak overwrite target yang ada, dan tidak mengubah indeks pilot.
+- Resume hanya dapat digunakan bersama `--execute` dan fingerprint/checkpoint yang sama: `python -m src.embedding.build_vectorstore --execute --resume`.
 - Hasil yang tersedia saat ini adalah PILOT 3 dokumen (DOC01, DOC02, DOC03), bukan eksperimen utama 25 dokumen.
 - Nama fungsi run_rag dan lokasi script mengikuti struktur proyek yang sudah kita gunakan: src.generation.rag_pipeline.
